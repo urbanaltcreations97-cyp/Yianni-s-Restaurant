@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="el" style="color-scheme: light only;">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light">
+<title>Yianni's Restaurant Vrisoulles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light only;
+  --bg: #FFFDF7;
+  --white: #FFFFFF;
+  --ink: #3B2212;
+  --ink-mid: #7A4F2E;
+  --ink-soft: #B08060;
+  --accent: #8B4513;
+  --accent-light: #F5E6D8;
+  --gold: #C47A2B;
+  --rule: rgba(139,69,19,0.15);
+  --max: 600px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{ -webkit-text-size-adjust:100%; background:#FFFDF7 !important; }
+body{
+  background:#FFFDF7 !important;
+  color:#3B2212 !important;
+  font-family:'Inter',sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:60px;
+}
+
+/* HERO */
+.hero{
+  background:#FFFDF7;
+  text-align:center;
+  padding:36px 20px 24px;
+  border-bottom:2px solid var(--gold);
+}
+.hero .sub{
+  font-size:12px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,10vw,52px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.hero .tagline{
+  font-size:14px;
+  color:var(--ink-soft);
+  font-style:italic;
+  font-family:'Playfair Display',serif;
+}
+
+/* LANG TOGGLE */
+.lang-toggle{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:16px;
+}
+.lang-btn{
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  padding:8px 24px;
+  border-radius:999px;
+  border:2px solid var(--accent);
+  cursor:pointer;
+  transition:all 0.2s;
+  background:#FFFDF7;
+  color:var(--accent);
+}
+.lang-btn.active{
+  background:var(--accent);
+  color:#FFF8F0;
+}
+
+/* STICKY NAV */
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#FFFDF7;
+  border-bottom:2px solid var(--gold);
+  padding:10px 0;
+}
+.nav-scroll{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:0 16px;
+  scrollbar-width:none;
+  max-width:var(--max);
+  margin:0 auto;
+}
+.nav-scroll::-webkit-scrollbar{display:none;}
+nav button{
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+  background:#FFFDF7;
+  color:var(--ink-mid);
+  border:1px solid rgba(139,69,19,0.25);
+  padding:8px 16px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all 0.2s;
+  flex-shrink:0;
+}
+nav button.active{
+  background:#8B4513;
+  color:#FFF8F0;
+  border-color:#8B4513;
+}
+
+/* WRAP */
+.wrap{ max-width:var(--max); margin:0 auto; padding:0 16px; }
+
+/* SECTION */
+section.cat{ margin-top:36px; scroll-margin-top:64px; }
+.cat-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:6px;
+  padding-bottom:12px;
+  border-bottom:2px solid var(--gold);
+}
+.cat-header .icon{
+  width:36px; height:36px;
+  background:#F5E6D8;
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+}
+.cat-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.1;
+}
+
+/* SUBSECTION */
+.subsection{
+  background:#FFFFFF;
+  border-radius:14px;
+  border:1px solid rgba(139,69,19,0.12);
+  overflow:hidden;
+  margin-top:20px;
+}
+.subsection h3{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-style:italic;
+  font-weight:600;
+  color:var(--gold);
+  padding:13px 16px 11px;
+  border-bottom:1px solid var(--rule);
+  background:#FEF6ED;
+}
+.sub-note{
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-soft);
+  padding:9px 16px;
+  line-height:1.5;
+  border-bottom:1px solid var(--rule);
+  background:#FEF6ED;
+}
+
+/* DISH */
+.dish{ padding:15px 16px; border-bottom:1px solid var(--rule); background:#FFFFFF; }
+.dish:last-child{ border-bottom:none; }
+.dish-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.dish-name{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  flex:1;
+  line-height:1.3;
+}
+.dish-price{
+  font-size:16px;
+  font-weight:700;
+  color:var(--gold);
+  white-space:nowrap;
+  font-family:'Inter',sans-serif;
+}
+.dish-price.dual{
+  text-align:right;
+  font-size:12px;
+  line-height:1.8;
+  color:var(--ink-mid);
+}
+.dish-price.dual strong{
+  display:block;
+  font-size:15px;
+  color:var(--gold);
+  font-weight:700;
+}
+.dish-desc{
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink-soft);
+  margin-top:5px;
+  line-height:1.5;
+}
+
+/* English — bigger text */
+body.lang-en .dish-name { font-size:19px; }
+body.lang-en .dish-desc { font-size:14px; }
+body.lang-en .subsection h3 { font-size:19px; }
+body.lang-en .sub-note { font-size:13px; }
+body.lang-en nav button { font-size:14px; }
+body.lang-en .cat-header h2 { font-size:28px; }
+
+/* FROZEN */
+.frozen-note{
+  font-size:12px; font-weight:500; color:var(--ink-soft);
+  text-align:center; margin-top:32px;
+  padding-top:16px; border-top:1px solid var(--rule);
+}
+
+/* ALLERGEN */
+.allergen-card{
+  margin-top:32px; background:#FFFFFF;
+  border-radius:14px; border:1px solid rgba(139,69,19,0.2); padding:18px;
+}
+.allergen-card h4{
+  font-family:'Playfair Display',serif;
+  font-size:16px; font-weight:700; color:var(--ink);
+  margin-bottom:10px;
+}
+.allergen-card p{ font-size:13px; font-weight:500; color:var(--ink-mid); line-height:1.7; }
+
+/* FOOTER */
+footer{
+  margin:48px auto 0; text-align:center;
+  padding:0 16px 20px; font-size:12px; color:var(--ink-soft);
+  max-width:var(--max);
+}
+footer .divider{ width:40px; height:1px; background:var(--rule); margin:0 auto 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="sub">Vrisoulles · Cyprus</p>
+  <h1>Yianni's Restaurant</h1>
+  <p class="tagline" id="heroTagline">Κυπριακό Εστιατόριο · Όλοι οι φόροι συμπεριλαμβάνονται</p>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnGR" onclick="setLang('gr')">🇨🇾 Ελληνικά</button>
+    <button class="lang-btn" id="btnEN" onclick="setLang('en')">🇬🇧 English</button>
+  </div>
+</header>
+
+<nav aria-label="Menu categories">
+  <div class="nav-scroll" id="navScroll">
+    <button data-t="starters" class="active" data-gr="Ορεκτικά" data-en="Starters">Ορεκτικά</button>
+    <button data-t="salads" data-gr="Σαλάτες" data-en="Salads">Σαλάτες</button>
+    <button data-t="sandwiches" data-gr="Σάντουιτς" data-en="Sandwiches">Σάντουιτς</button>
+    <button data-t="burgers" data-gr="Μπιφτέκια" data-en="Burgers">Μπιφτέκια</button>
+    <button data-t="omelettes" data-gr="Ομελέτες" data-en="Omelettes">Ομελέτες</button>
+    <button data-t="pizza" data-gr="Πίτσα/Πίττες" data-en="Pizza/Pies">Πίτσα/Πίττες</button>
+    <button data-t="pasta" data-gr="Ζυμαρικά" data-en="Pasta">Ζυμαρικά</button>
+    <button data-t="veggie" data-gr="Χορτοφαγικά" data-en="Vegetarian">Χορτοφαγικά</button>
+    <button data-t="cyprus" data-gr="Κυπριακά" data-en="Cyprus Dishes">Κυπριακά</button>
+    <button data-t="fish" data-gr="Ψάρι" data-en="Fish">Ψάρι</button>
+    <button data-t="grills" data-gr="Σχάρας" data-en="Grills">Σχάρας</button>
+    <button data-t="steaks" data-gr="Φιλέτα" data-en="Steaks">Φιλέτα</button>
+    <button data-t="chicken" data-gr="Κοτόπουλο" data-en="Chicken">Κοτόπουλο</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- STARTERS -->
+<section class="cat" id="starters"
+  data-title-gr="Ορεκτικά" data-title-en="Starters">
+  <div class="cat-header">
+    <div class="icon">🥗</div>
+    <h2 class="sec-title">Ορεκτικά</h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Κρυά Ορεκτικά" data-en="Cold Starters">Κρυά Ορεκτικά</h3>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ελιές" data-en="Olives">Ελιές</span><span class="dish-price">€2.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τζατζίκι" data-en="Tzatziki">Τζατζίκι</span><span class="dish-price">€3.00</span></div><p class="dish-desc" data-gr="Σερβίρεται με πίττα" data-en="Served with pitta bread">Σερβίρεται με πίττα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ταχίνι" data-en="Tahini">Ταχίνι</span><span class="dish-price">€3.00</span></div><p class="dish-desc" data-gr="Σερβίρεται με πίττα" data-en="Served with pitta bread">Σερβίρεται με πίττα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κυπριακά" data-en="Cyprus Dips">Κυπριακά</span><span class="dish-price">€4.50</span></div><p class="dish-desc" data-gr="ταχίνι, τζατζίκι, ταραμάς με πίττα" data-en="tahini, tzatziki, taramas with pitta bread">ταχίνι, τζατζίκι, ταραμάς με πίττα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοκτέιλ με Γαρίδες*" data-en="Prawn* Cocktail">Κοκτέιλ με Γαρίδες*</span><span class="dish-price">€5.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Αβοκάντο με Γαρίδες*" data-en="Avocado Prawns*">Αβοκάντο με Γαρίδες*</span><span class="dish-price">€6.00</span></div><p class="dish-desc" data-gr="Σερβίρεται με σάλτσα ολλανδέζ" data-en="Served with hollandaise sauce">Σερβίρεται με σάλτσα ολλανδέζ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοκτέιλ Καβούρια" data-en="Crab Cocktail">Κοκτέιλ Καβούρια</span><span class="dish-price">€5.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ποικιλία με Τυριά" data-en="Cheese Plate">Ποικιλία με Τυριά</span><span class="dish-price">€7.50</span></div><p class="dish-desc" data-gr="Επιλογή τυριών" data-en="Selection of cheese">Επιλογή τυριών</p></div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Ζεστά Ορεκτικά" data-en="Hot Starters">Ζεστά Ορεκτικά</h3>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σούπα ημέρας" data-en="Soup of the Day">Σούπα ημέρας</span><span class="dish-price">€6.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χαλούμι και Λούντζα" data-en="Halloumi and Lountza">Χαλούμι και Λούντζα</span><span class="dish-price">€5.50</span></div><p class="dish-desc" data-gr="Σερβίρονται με κυπριακή πίττα" data-en="Halloumi and a slice of smoked pork with pitta bread">Σερβίρονται με κυπριακή πίττα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ρολά Λαχανικών" data-en="Spring Rolls">Ρολά Λαχανικών</span><span class="dish-price">€4.50</span></div><p class="dish-desc" data-gr="Σερβίρονται με γλυκόξινη σάλτσα" data-en="Served with sweet and sour sauce">Σερβίρονται με γλυκόξινη σάλτσα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανιτό Καλαμάρι*" data-en="Deep Fried Kalamari*">Τηγανιτό Καλαμάρι*</span><span class="dish-price">€6.00</span></div><p class="dish-desc" data-gr="με σάλτσα ταρτάρ" data-en="with tartar sauce">με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανιτές Ροδέλες Κρεμμυδιού" data-en="Fried Onion Rings">Τηγανιτές Ροδέλες Κρεμμυδιού</span><span class="dish-price">€4.50</span></div><p class="dish-desc" data-gr="Σερβίρονται με σάλτσα τσίλι" data-en="Served with chili sauce">Σερβίρονται με σάλτσα τσίλι</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Καβουροκεφτέδες*" data-en="Breaded Crabclaws*">Καβουροκεφτέδες*</span><span class="dish-price">€5.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σκορδόψωμο" data-en="Garlic Bread">Σκορδόψωμο</span><span class="dish-price">€3.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σκορδόψωμο με τυρί" data-en="Garlic Bread with Cheese">Σκορδόψωμο με τυρί</span><span class="dish-price">€3.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μανιτάρια α λα κρεμ" data-en="Mushroom a la Creme">Μανιτάρια α λα κρεμ</span><span class="dish-price">€6.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μανιτάρια με σκόρδο" data-en="Garlic Mushrooms">Μανιτάρια με σκόρδο</span><span class="dish-price">€6.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φτερούγες Κοτόπουλο" data-en="Chicken Wings">Φτερούγες Κοτόπουλο</span><span class="dish-price">€5.50</span></div><p class="dish-desc" data-gr="Πανέ φτερούγες με σκόρδο μαγιονέζας" data-en="Deep fried in breadcrumb served with garlic mayo">Πανέ φτερούγες με σκόρδο μαγιονέζας</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* με σκόρδο" data-en="Garlic Prawns*">Γαρίδες* με σκόρδο</span><span class="dish-price">€7.50</span></div><p class="dish-desc" data-gr="με φρέσκια κρέμα" data-en="Finished in a fresh cream sauce">με φρέσκια κρέμα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* στο τηγάνι" data-en="Butter Fried Prawns*">Γαρίδες* στο τηγάνι</span><span class="dish-price">€5.50</span></div><p class="dish-desc" data-gr="με σάλτσα ταρτάρ" data-en="with tartar sauce">με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χοιρινά Παϊδάκια" data-en="Spare Ribs in BBQ Sauce">Χοιρινά Παϊδάκια</span><span class="dish-price">€6.50</span></div><p class="dish-desc" data-gr="με σάλτσα μπάρμπεκιου" data-en="in BBQ sauce">με σάλτσα μπάρμπεκιου</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ντολμάδες" data-en="Dolmades">Ντολμάδες</span><span class="dish-price">€6.00</span></div></div>
+  </div>
+</section>
+
+<!-- SALADS -->
+<section class="cat" id="salads" data-title-gr="Σαλάτες" data-title-en="Salads">
+  <div class="cat-header"><div class="icon">🥬</div><h2 class="sec-title">Σαλάτες</h2></div>
+  <div class="subsection">
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χωριάτικη Σαλάτα" data-en="Village Salad">Χωριάτικη Σαλάτα</span><div class="dish-price dual"><span class="dual-label" data-gr="Ορεκτικό" data-en="Starter">Ορεκτικό</span><strong>€5.50</strong><span class="dual-label" data-gr="Κυρίως" data-en="Main">Κυρίως</span><strong>€9.00</strong></div></div><p class="dish-desc" data-gr="Μαρούλι, ντομάτα, αγγούρι, κάππαρη, φέτα, ελιές" data-en="Lettuce, tomatoes, cucumber, capers, feta cheese, olives">Μαρούλι, ντομάτα, αγγούρι, κάππαρη, φέτα, ελιές</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ντομάτα, Κρεμμύδι και Φέττα" data-en="Tomato, Onion and Feta Cheese">Ντομάτα, Κρεμμύδι και Φέττα</span><div class="dish-price dual"><strong>€5.50</strong><strong>€10.50</strong></div></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τονοσαλάτα" data-en="Tuna Salad">Τονοσαλάτα</span><div class="dish-price dual"><strong>€6.50</strong><strong>€13.50</strong></div></div><p class="dish-desc" data-gr="Σερβίρεται με σάλτσα ολλαντέζ" data-en="Served with Hollandaise Sauce">Σερβίρεται με σάλτσα ολλαντέζ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σαλάτα του Σεφ" data-en="Chefs Salad">Σαλάτα του Σεφ</span><span class="dish-price">€15.50</span></div><p class="dish-desc" data-gr="Σαλάτα έκπληξη" data-en="Surprise salad">Σαλάτα έκπληξη</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σαλάτα με Θαλασσινά*" data-en="Seafood* Salad">Σαλάτα με Θαλασσινά*</span><div class="dish-price dual"><strong>€7.50</strong><strong>€15.00</strong></div></div><p class="dish-desc" data-gr="Μαρούλι, ντομάτα, αγγούρι, τόνος, γαρίδες, καβουροπόδαρα" data-en="Lettuce, tomatoes, cucumber, tuna, prawns, crabsticks with Hollandaise Sauce">Μαρούλι, ντομάτα, αγγούρι, τόνος, γαρίδες, καβουροπόδαρα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σαλάτα με Κοτόπουλο" data-en="Chicken Salad">Σαλάτα με Κοτόπουλο</span><span class="dish-price">€14.00</span></div><p class="dish-desc" data-gr="Μαρούλι, ντομάτα, αγγούρι, κοτόπουλο με μαγιονέζα" data-en="Lettuce, tomatoes, cucumber, chicken with mayonnaise">Μαρούλι, ντομάτα, αγγούρι, κοτόπουλο με μαγιονέζα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σαλάτα Αβοκάντο και Γαρίδες*" data-en="Avocado and Prawn* Salad">Σαλάτα Αβοκάντο και Γαρίδες*</span><div class="dish-price dual"><strong>€7.00</strong><strong>€15.00</strong></div></div></div>
+  </div>
+</section>
+
+<!-- SANDWICHES -->
+<section class="cat" id="sandwiches" data-title-gr="Σάντουιτς / Μπαγκέτες" data-title-en="Sandwiches &amp; Baguettes">
+  <div class="cat-header"><div class="icon">🥪</div><h2 class="sec-title">Σάντουιτς / Μπαγκέτες</h2></div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Σάντουιτς" data-en="Sandwiches">Σάντουιτς</h3>
+    <div class="sub-note" data-gr="Συνοδεύονται με πατάτες και σαλάτα" data-en="Served with chips and salad">Συνοδεύονται με πατάτες και σαλάτα</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σπέσιαλ Σάντουιτς" data-en="Special Sandwich">Σπέσιαλ Σάντουιτς</span><span class="dish-price">€11.00</span></div><p class="dish-desc" data-gr="Ψητό χοιρινό, χαμ, τυρί, μπέικον και χαλούμι" data-en="Roast pork, ham, cheese, bacon and halloumi">Ψητό χοιρινό, χαμ, τυρί, μπέικον και χαλούμι</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σάντουιτς Κοτόπουλο" data-en="Chicken Sandwich">Σάντουιτς Κοτόπουλο</span><span class="dish-price">€9.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χαμ και Τυρί" data-en="Ham and Cheese">Χαμ και Τυρί</span><span class="dish-price">€9.00</span></div></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Σπέσιαλ Σάντουιτς σε Πίττα" data-en="Special Sandwich in Pitta">Σπέσιαλ Σάντουιτς σε Πίττα</h3>
+    <div class="sub-note" data-gr="Συνοδεύονται με πατάτες και σαλάτα" data-en="Served with chips and salad">Συνοδεύονται με πατάτες και σαλάτα</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τόνος Σπέσιαλ" data-en="Tuna Special">Τόνος Σπέσιαλ</span><span class="dish-price">€10.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χαλούμι και Λούντζα" data-en="Halloumi and Lountza">Χαλούμι και Λούντζα</span><span class="dish-price">€10.50</span></div><p class="dish-desc" data-gr="Χαλούμι και φέτα καπνιστού χοιρινού" data-en="Halloumi and a slice of smoked pork">Χαλούμι και φέτα καπνιστού χοιρινού</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ψητό Κοτόπουλο με Τσίλι" data-en="Roast Chicken with Chilli">Ψητό Κοτόπουλο με Τσίλι</span><span class="dish-price">€10.00</span></div><p class="dish-desc" data-gr="Κοτόπουλο, ντομάτα, αγγούρι" data-en="Chicken with tomato and cucumber">Κοτόπουλο, ντομάτα, αγγούρι</p></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Μπαγκέτες" data-en="Baguettes">Μπαγκέτες</h3>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο" data-en="Chicken">Κοτόπουλο</span><span class="dish-price">€10.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χαμ και Τυρί" data-en="Ham and Cheese">Χαμ και Τυρί</span><span class="dish-price">€9.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τόνος με Μαγιονέζα" data-en="Tuna with Mayonnaise">Τόνος με Μαγιονέζα</span><span class="dish-price">€10.50</span></div></div>
+  </div>
+</section>
+
+<!-- BURGERS -->
+<section class="cat" id="burgers" data-title-gr="Μπιφτέκια" data-title-en="Burgers">
+  <div class="cat-header"><div class="icon">🍔</div><h2 class="sec-title">Μπιφτέκια</h2></div>
+  <div class="subsection">
+    <div class="sub-note" data-gr="Συνοδεύονται με πατάτες και σαλάτα" data-en="Served with chips and salad">Συνοδεύονται με πατάτες και σαλάτα</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι" data-en="Hamburger">Μπιφτέκι</span><span class="dish-price">€9.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι με Τυρί" data-en="Cheeseburger">Μπιφτέκι με Τυρί</span><span class="dish-price">€10.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι με Κοτόπουλο" data-en="Chicken Burger">Μπιφτέκι με Κοτόπουλο</span><span class="dish-price">€10.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χορτοφαγικό Μπιφτέκι" data-en="Veggie Burger">Χορτοφαγικό Μπιφτέκι</span><span class="dish-price">€10.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Καουμπόι Ντελούξ" data-en="Cowboy Deluxe">Καουμπόι Ντελούξ</span><span class="dish-price">€11.50</span></div><p class="dish-desc" data-gr="Η έκπληξη του Σεφ" data-en="Surprise burger">Η έκπληξη του Σεφ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι Χαβάιαν" data-en="Hawaiian Burger">Μπιφτέκι Χαβάιαν</span><span class="dish-price">€11.50</span></div><p class="dish-desc" data-gr="Σερβίρεται με ανανά και τυρί" data-en="Served with a slice of pineapple and cheese">Σερβίρεται με ανανά και τυρί</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι Μέξικαν" data-en="Mexican Burger">Μπιφτέκι Μέξικαν</span><span class="dish-price">€12.00</span></div><p class="dish-desc" data-gr="Σερβίρεται με μεξικάνικη σάλτσα" data-en="Served with mexican sauce">Σερβίρεται με μεξικάνικη σάλτσα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι Ψαριού" data-en="Fish Burger">Μπιφτέκι Ψαριού</span><span class="dish-price">€11.50</span></div><p class="dish-desc" data-gr="Σερβίρεται με σάλτσα ταρτάρ" data-en="Served with tartar sauce">Σερβίρεται με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπιφτέκι Έκπληξη" data-en="House Special Burger">Μπιφτέκι Έκπληξη</span><span class="dish-price">€12.50</span></div></div>
+  </div>
+</section>
+
+<!-- OMELETTES -->
+<section class="cat" id="omelettes" data-title-gr="Ομελέτες" data-title-en="Omelettes">
+  <div class="cat-header"><div class="icon">🍳</div><h2 class="sec-title">Ομελέτες</h2></div>
+  <div class="subsection">
+    <div class="sub-note" data-gr="Συνοδεύονται με πατάτες ή τζάκετ και σαλάτα" data-en="Served with chips or jacket potato and salad">Συνοδεύονται με πατάτες ή τζάκετ και σαλάτα</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Απλή Ομελέτα" data-en="Plain Omelette">Απλή Ομελέτα</span><span class="dish-price">€10.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ισπανική Ομελέτα" data-en="Spanish Omelette">Ισπανική Ομελέτα</span><span class="dish-price">€11.00</span></div><p class="dish-desc" data-gr="Κόκκινες και Πράσινες Πιπεριές με Τυρί" data-en="Fresh Peppers and Cheese">Κόκκινες και Πράσινες Πιπεριές με Τυρί</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ομελέτα με Χαμ και Τυρί" data-en="Ham and Cheese Omelette">Ομελέτα με Χαμ και Τυρί</span><span class="dish-price">€11.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ομελέτα με Μανιτάρια" data-en="Mushroom Omelette">Ομελέτα με Μανιτάρια</span><span class="dish-price">€12.00</span></div></div>
+  </div>
+</section>
+
+<!-- PIZZA -->
+<section class="cat" id="pizza" data-title-gr="Πίτσα / Πίττες" data-title-en="Pizza &amp; Pies">
+  <div class="cat-header"><div class="icon">🍕</div><h2 class="sec-title">Πίτσα / Πίττες</h2></div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Πίτσα" data-en="Pizza">Πίτσα</h3>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Πίτσα Μαργαρίτα" data-en="Margarita Pizza">Πίτσα Μαργαρίτα</span><span class="dish-price">€11.00</span></div><p class="dish-desc" data-gr="ντομάτα και μοτσαρέλλα" data-en="tomato and mozarella cheese">ντομάτα και μοτσαρέλλα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Πίτσα για Χορτοφάγους" data-en="Veggie Pizza">Πίτσα για Χορτοφάγους</span><span class="dish-price">€12.50</span></div><p class="dish-desc" data-gr="πιπέρια, μανιτάρια, καλαμπόκι, ντομάτα και τυρί μοτσαρέλλα" data-en="peppers, mushroom, sweet corn, tomato and mozarella cheese">πιπέρια, μανιτάρια, καλαμπόκι, ντομάτα και τυρί μοτσαρέλλα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Πίτσα Σπέσιαλ" data-en="Pizza Special">Πίτσα Σπέσιαλ</span><span class="dish-price">€12.50</span></div><p class="dish-desc" data-gr="χαμ, μπέικον, πιπεριές, μανιτάρια, καλαμπόκι, κρεμμύδι και μοτσαρέλα" data-en="ham, bacon, peppers, mushroom, sweet corn, onions and mozarella cheese">χαμ, μπέικον, πιπεριές, μανιτάρια, καλαμπόκι, κρεμμύδι και μοτσαρέλα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Πίτσα Χαβάιαν" data-en="Pizza Hawaiian">Πίτσα Χαβάιαν</span><span class="dish-price">€12.50</span></div><p class="dish-desc" data-gr="χαμ, ανανάς, ντομάτα και μοτσαρέλλα" data-en="ham, pineapple, tomato and cheese">χαμ, ανανάς, ντομάτα και μοτσαρέλλα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Πίτσα Θαλασσινών*" data-en="Seafood* Pizza">Πίτσα Θαλασσινών*</span><span class="dish-price">€12.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Πίτσα Πεπερόνι" data-en="Pepperoni Pizza">Πίτσα Πεπερόνι</span><span class="dish-price">€12.50</span></div><p class="dish-desc" data-gr="σαλάμι, τυρί και σάλτσα ντομάτας" data-en="salami, cheese and tomato sauce">σαλάμι, τυρί και σάλτσα ντομάτας</p></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Πίττες" data-en="Pies">Πίττες</h3>
+    <div class="sub-note" data-gr="Σερβίρονται με φρέσκα λαχανικά, ρύζι και επιλογή πατάτα ή τζάκετ" data-en="Served with vegetables, rice and a choice of chips or jacket potato">Σερβίρονται με φρέσκα λαχανικά, ρύζι και επιλογή πατάτα ή τζάκετ</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο και Μανιτάρια" data-en="Chicken and Mushroom">Κοτόπουλο και Μανιτάρια</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλα και Νεφρό" data-en="Steak and Kidney">Μπριζόλα και Νεφρό</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Βοδινό Κρεμμύδι" data-en="Beef and Onion">Βοδινό Κρεμμύδι</span><span class="dish-price">€13.00</span></div></div>
+  </div>
+</section>
+
+<!-- PASTA -->
+<section class="cat" id="pasta" data-title-gr="Ζυμαρικά" data-title-en="Pasta">
+  <div class="cat-header"><div class="icon">🍝</div><h2 class="sec-title">Ζυμαρικά</h2></div>
+  <div class="subsection">
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σπαγγέτι Ναπολιτάν" data-en="Spaghetti Napolitan">Σπαγγέτι Ναπολιτάν</span><span class="dish-price">€12.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σπαγγέτι Μπολονέζ" data-en="Spaghetti Bolognese">Σπαγγέτι Μπολονέζ</span><span class="dish-price">€12.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σπαγγέτι ή Πέννες Καρμπονάρα" data-en="Spaghetti or Pennes Carbonara">Σπαγγέτι ή Πέννες Καρμπονάρα</span><span class="dish-price">€13.50</span></div><p class="dish-desc" data-gr="μπέικον, μανιτάρια, φρέσκια κρέμα και παρμεζάνα" data-en="bacon, mushroom, fresh cream and parmezana">μπέικον, μανιτάρια, φρέσκια κρέμα και παρμεζάνα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σπαγγέτι ή Πέννες με Θαλασσινά*" data-en="Seafood Spaghetti or Pennes">Σπαγγέτι ή Πέννες με Θαλασσινά*</span><span class="dish-price">€15.50</span></div><p class="dish-desc" data-gr="γαρίδες, καβουροπόδαρα, τόνος και σάλτσα κρέμας" data-en="prawns, crabstick, tuna finished in a cream sauce">γαρίδες, καβουροπόδαρα, τόνος και σάλτσα κρέμας</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σπαγγέτι α λα Κρεμ" data-en="Spaghetti a la Creme">Σπαγγέτι α λα Κρεμ</span><span class="dish-price">€14.50</span></div><p class="dish-desc" data-gr="κοτόπουλο και μανιτάρια με φρέσκια κρέμα" data-en="chicken and mushroom with fresh cream">κοτόπουλο και μανιτάρια με φρέσκια κρέμα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Πέστο με Πέννες" data-en="Chicken Pesto with Pennes">Κοτόπουλο Πέστο με Πέννες</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Νουντλς με Κοτόπουλο" data-en="Chicken Noodles">Νουντλς με Κοτόπουλο</span><span class="dish-price">€14.50</span></div><p class="dish-desc" data-gr="Σερβίρονται με σαλάτα" data-en="Served with salad">Σερβίρονται με σαλάτα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Λαζάνια" data-en="Lasagna">Λαζάνια</span><span class="dish-price">€13.50</span></div><p class="dish-desc" data-gr="Σερβίρονται με σαλάτα" data-en="Served with salad">Σερβίρονται με σαλάτα</p></div>
+  </div>
+</section>
+
+<!-- VEGGIE -->
+<section class="cat" id="veggie" data-title-gr="Χορτοφαγικά Πιάτα" data-title-en="Vegetarian Dishes">
+  <div class="cat-header"><div class="icon">🥦</div><h2 class="sec-title">Χορτοφαγικά Πιάτα</h2></div>
+  <div class="subsection">
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χορτοφαγικό Πιάτο" data-en="Vegetarian Plate">Χορτοφαγικό Πιάτο</span><span class="dish-price">€13.00</span></div><p class="dish-desc" data-gr="Χαλούμι και λαχανικά με κρεμμύδια, σπριγκ ρολς, πατάτα τζάκετ και ρύζι" data-en="Halloumi and vegetables with onions, spring rolls, jacket potato and rice">Χαλούμι και λαχανικά με κρεμμύδια, σπριγκ ρολς, πατάτα τζάκετ και ρύζι</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χορτοφαγικός Μουσακάς" data-en="Vegetarian Mousaka">Χορτοφαγικός Μουσακάς</span><span class="dish-price">€13.50</span></div><p class="dish-desc" data-gr="Σερβίρεται με σαλάτα" data-en="Served with salad">Σερβίρεται με σαλάτα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χορτοφαγικό Σπαγγέτι" data-en="Vegetarian Spaghetti">Χορτοφαγικό Σπαγγέτι</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Νουντλς με Λαχανικά" data-en="Veggie Noodles">Νουντλς με Λαχανικά</span><span class="dish-price">€13.50</span></div></div>
+  </div>
+</section>
+
+<!-- CYPRUS -->
+<section class="cat" id="cyprus" data-title-gr="Κυπριακά Πιάτα" data-title-en="Cyprus Dishes">
+  <div class="cat-header"><div class="icon">🇨🇾</div><h2 class="sec-title">Κυπριακά Πιάτα</h2></div>
+  <div class="subsection">
+    <div class="sub-note" data-gr="Σερβίρονται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ" data-en="Served with salad and a choice of chips or jacket potato">Σερβίρονται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μουσακάς με Σαλάτα" data-en="Moussaka with Salad">Μουσακάς με Σαλάτα</span><span class="dish-price">€13.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανισμένο Συκώτι Βοδινό" data-en="Fried Beef Liver">Τηγανισμένο Συκώτι Βοδινό</span><span class="dish-price">€14.50</span></div><p class="dish-desc" data-gr="Σερβίρεται με τηγανητό κρεμμύδι και σάλτσα από ζωμό κρέατος" data-en="Served with fried onions and gravy sauce">Σερβίρεται με τηγανητό κρεμμύδι και σάλτσα από ζωμό κρέατος</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Αφέλια Χοιρινά" data-en="Pork Afelia">Αφέλια Χοιρινά</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Στιφάδο" data-en="Stifado">Στιφάδο</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ντολμάδες" data-en="Dolmades">Ντολμάδες</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Αρνί Κλέφτικο" data-en="Lamb Kleftiko">Αρνί Κλέφτικο</span><span class="dish-price">€15.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κεφτέδες" data-en="Keftedes">Κεφτέδες</span><span class="dish-price">€13.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κουνέλι" data-en="Rabbit">Κουνέλι</span><span class="dish-price">€16.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κυπριακός Μεζές (2 άτομα)" data-en="Cyprus Meze (min 2 people)">Κυπριακός Μεζές (2 άτομα)</span><span class="dish-price">€25.00</span></div><p class="dish-desc" data-gr="το άτομο" data-en="per person">το άτομο</p></div>
+  </div>
+</section>
+
+<!-- FISH -->
+<section class="cat" id="fish" data-title-gr="Ψάρι" data-title-en="Fish">
+  <div class="cat-header"><div class="icon">🐟</div><h2 class="sec-title">Ψάρι</h2></div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Ψάρι" data-en="Fish">Ψάρι</h3>
+    <div class="sub-note" data-gr="Σερβίρεται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ" data-en="Served with salad and a choice of chips or jacket potato">Σερβίρεται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανιτό Καλαμάρι* — Rings" data-en="Deep Fried Kalamari* Rings">Τηγανιτό Καλαμάρι* — Rings</span><span class="dish-price">€13.00</span></div><p class="dish-desc" data-gr="με σάλτσα ταρτάρ" data-en="with tartar sauce">με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανιτό Καλαμάρι* — Baby" data-en="Deep Fried Kalamari* Baby">Τηγανιτό Καλαμάρι* — Baby</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανιτός Μπακαλιάρος*" data-en="Deep Fried Cod*">Τηγανιτός Μπακαλιάρος*</span><span class="dish-price">€13.00</span></div><p class="dish-desc" data-gr="με σάλτσα ταρτάρ" data-en="with tartar sauce">με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τηγανιτές Γαρίδες* «Σκάμπι»" data-en="Deep Fried Scampi*">Τηγανιτές Γαρίδες* «Σκάμπι»</span><span class="dish-price">€14.00</span></div><p class="dish-desc" data-gr="με σάλτσα ταρτάρ" data-en="with tartar sauce">με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ξιφίας στη σχάρα" data-en="Grilled Sword Fish">Ξιφίας στη σχάρα</span><span class="dish-price">€16.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σολομός* στη σχάρα" data-en="Grilled Salmon*">Σολομός* στη σχάρα</span><span class="dish-price">€17.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Τσιπούρα" data-en="Sea Bream">Τσιπούρα</span><span class="dish-price">€17.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* στη σχάρα" data-en="Grilled Prawns*">Γαρίδες* στη σχάρα</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* στο τηγάνι" data-en="Butter Fried Prawns*">Γαρίδες* στο τηγάνι</span><span class="dish-price">€14.00</span></div><p class="dish-desc" data-gr="με σάλτσα ταρτάρ" data-en="with tartar sauce">με σάλτσα ταρτάρ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φρέσκο Καλαμάρι" data-en="Fresh Whole Kalamari (Squid)">Φρέσκο Καλαμάρι</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φρέσκιες Σουπιές" data-en="Fresh Cuttlefish">Φρέσκιες Σουπιές</span><span class="dish-price">€18.50</span></div></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Ψάρι Φλαμπέ" data-en="Flambe Fish">Ψάρι Φλαμπέ</h3>
+    <div class="sub-note" data-gr="Σερβίρεται με φρέσκα λαχανικά, ρύζι και επιλογή πατατών" data-en="Served with vegetables, rice and a choice of potato">Σερβίρεται με φρέσκα λαχανικά, ρύζι και επιλογή πατατών</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σολομός* με Άνιθο" data-en="Dill Salmon*">Σολομός* με Άνιθο</span><span class="dish-price">€19.00</span></div><p class="dish-desc" data-gr="Μαγειρεμένο φλαμπέ με σάλτσα ούζου και κρέμας" data-en="Flambe with ouzo and cream sauce">Μαγειρεμένο φλαμπέ με σάλτσα ούζου και κρέμας</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σολομός* Σπέσιαλ" data-en="Salmon* House Special">Σολομός* Σπέσιαλ</span><span class="dish-price">€21.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* με Σάλτσα Σκόρδου" data-en="Garlic Prawns*">Γαρίδες* με Σάλτσα Σκόρδου</span><span class="dish-price">€17.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* Προβενσάλ" data-en="Prawns* Provencal">Γαρίδες* Προβενσάλ</span><span class="dish-price">€17.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γαρίδες* Σαγανάκι" data-en="Prawns* Saganaki">Γαρίδες* Σαγανάκι</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ξιφίας με Άνιθο" data-en="Dill Sword Fish">Ξιφίας με Άνιθο</span><span class="dish-price">€18.00</span></div><p class="dish-desc" data-gr="Μαγειρεμένος φλαμπέ με σάλτσα ούζου και κρέμας" data-en="Flambe with ouzo and cream sauce">Μαγειρεμένος φλαμπέ με σάλτσα ούζου και κρέμας</p></div>
+  </div>
+</section>
+
+<!-- GRILLS -->
+<section class="cat" id="grills" data-title-gr="Σχάρας" data-title-en="Grills">
+  <div class="cat-header"><div class="icon">🥩</div><h2 class="sec-title">Σχάρας</h2></div>
+  <div class="subsection">
+    <div class="sub-note" data-gr="Σερβίρονται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ" data-en="Served with salad and a choice of chips or jacket potato">Σερβίρονται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλες Κοιλιάς Χοιρινού" data-en="Pork Belly Chops">Μπριζόλες Κοιλιάς Χοιρινού</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλα Χοιρινή" data-en="Pork Chop">Μπριζόλα Χοιρινή</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλα Χοιρινή Τζάμπο 700gr" data-en="Jumbo Pork Chop 700gr">Μπριζόλα Χοιρινή Τζάμπο 700gr</span><span class="dish-price">€17.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλα Αρνίσια" data-en="Lamb Chops">Μπριζόλα Αρνίσια</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο στη Σχάρα" data-en="Grilled Chicken">Κοτόπουλο στη Σχάρα</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="T-Bone Μπριζόλα" data-en="T-Bone Steak">T-Bone Μπριζόλα</span><span class="dish-price">€19.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλα Γκάμον" data-en="Gammon Steak">Μπριζόλα Γκάμον</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Βοδινό Φιλέτο" data-en="Fillet Steak">Βοδινό Φιλέτο</span><span class="dish-price">€22.50</span></div><p class="dish-desc" data-gr="με σάλτσα Τζακ Ντάνιελς" data-en="with Jack Daniels sauce">με σάλτσα Τζακ Ντάνιελς</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κόντρα Φιλέτο Βοδινό" data-en="Sirloin Steak">Κόντρα Φιλέτο Βοδινό</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Μπριζόλα Rib Eye" data-en="Rib Eye Steak">Μπριζόλα Rib Eye</span><span class="dish-price">€22.00</span></div><p class="dish-desc" data-gr="με σάλτσα Τζακ Ντάνιελς" data-en="with Jack Daniels sauce">με σάλτσα Τζακ Ντάνιελς</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Ποικιλία Σχάρας" data-en="Mixed Grill">Ποικιλία Σχάρας</span><span class="dish-price">€17.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Σουβλάκι" data-en="Chicken Kebab">Κοτόπουλο Σουβλάκι</span><span class="dish-price">€13.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χοιρινό Σουβλάκι" data-en="Pork Kebab">Χοιρινό Σουβλάκι</span><span class="dish-price">€12.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Σιεφταλιές" data-en="Sheftalies">Σιεφταλιές</span><span class="dish-price">€12.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Συκώτι Βοδινό" data-en="Beef Liver">Συκώτι Βοδινό</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χοιρινά Παϊδάκια" data-en="Spare Ribs in BBQ Sauce">Χοιρινά Παϊδάκια</span><span class="dish-price">€17.00</span></div><p class="dish-desc" data-gr="με σάλτσα μπάρμπεκιου" data-en="in BBQ sauce">με σάλτσα μπάρμπεκιου</p></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Το Ψητό της Κυριακής" data-en="Sunday Roast">Το Ψητό της Κυριακής</h3>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο" data-en="Roast Chicken">Κοτόπουλο</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χοιρινό" data-en="Roast Pork">Χοιρινό</span><span class="dish-price">€14.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Βοδινό" data-en="Roast Beef">Βοδινό</span><span class="dish-price">€15.50</span></div></div>
+  </div>
+</section>
+
+<!-- STEAKS -->
+<section class="cat" id="steaks" data-title-gr="Φιλέτα &amp; Σιρλόιν" data-title-en="Steaks &amp; Fillets">
+  <div class="cat-header"><div class="icon">🥩</div><h2 class="sec-title">Φιλέτα &amp; Σιρλόιν</h2></div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Κόντρα Φιλέτο — Sirloin" data-en="Sirloin Steaks">Κόντρα Φιλέτο — Sirloin</h3>
+    <div class="sub-note" data-gr="Σερβίρονται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ" data-en="Served with salad and a choice of chips or jacket potato">Σερβίρονται με σαλάτα και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με πιπεράτη σάλτσα" data-en="Pepper Sirloin">Με πιπεράτη σάλτσα</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Νταϊάν" data-en="Diane Sirloin">Με σάλτσα Νταϊάν</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα σκόρδου" data-en="Garlic Sirloin">Με σάλτσα σκόρδου</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με Μεξικάνικη σάλτσα" data-en="Mexican Sirloin">Με Μεξικάνικη σάλτσα</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Μπερνέζ" data-en="Bearnaise Sirloin">Με σάλτσα Μπερνέζ</span><span class="dish-price">€18.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Ροκφόρ" data-en="Roquefort Sirloin">Με σάλτσα Ροκφόρ</span><span class="dish-price">€18.50</span></div></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Χοιρινό Φιλέτο" data-en="Pork Fillet">Χοιρινό Φιλέτο</h3>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με πιπεράτη σάλτσα" data-en="Pepper Pork Fillet">Με πιπεράτη σάλτσα</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Νταϊάν" data-en="Diane Pork Fillet">Με σάλτσα Νταϊάν</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα σκόρδου" data-en="Garlic Pork Fillet">Με σάλτσα σκόρδου</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με Μεξικάνικη σάλτσα" data-en="Mexican Pork Fillet">Με Μεξικάνικη σάλτσα</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Ντιζόν" data-en="Dijon Pork Fillet">Με σάλτσα Ντιζόν</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Ροκφόρ" data-en="Rockfort Pork Fillet">Με σάλτσα Ροκφόρ</span><span class="dish-price">€16.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Με σάλτσα Μαύρο–Άσπρο" data-en="Black and White Pork Steak">Με σάλτσα Μαύρο–Άσπρο</span><span class="dish-price">€16.50</span></div><p class="dish-desc" data-gr="Χοιρινό φιλέτο με μαδέρα και σάλτσα μπερνέζ" data-en="Madeira sauce with mushroom and béarnaise sauce">Χοιρινό φιλέτο με μαδέρα και σάλτσα μπερνέζ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χοιρινό Σπανάκι" data-en="Pork Spinach">Χοιρινό Σπανάκι</span><span class="dish-price">€16.50</span></div><p class="dish-desc" data-gr="Μαγειρεμένο με σπανάκι, φέττα και φρέσκια κρέμα" data-en="Cooked with spinach, fetta and fresh cream">Μαγειρεμένο με σπανάκι, φέττα και φρέσκια κρέμα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Χοιρινό Φιλέτο Όσκαρ" data-en="Pork Fillet Oscar">Χοιρινό Φιλέτο Όσκαρ</span><span class="dish-price">€16.50</span></div><p class="dish-desc" data-gr="με γαρίδες και καβουροπόδαρα σε σάλτσα μπερνέζ" data-en="Cooked with prawns, crabsticks and bearnaise sauce">με γαρίδες και καβουροπόδαρα σε σάλτσα μπερνέζ</p></div>
+  </div>
+  <div class="subsection">
+    <h3 class="sub-title" data-gr="Φιλέτο Βοδινό σε Σάλτσα" data-en="Fillet Steaks with Sauce">Φιλέτο Βοδινό σε Σάλτσα</h3>
+    <div class="sub-note" data-gr="Σερβίρονται με φρέσκα λαχανικά, ρύζι και επιλογή πατάτας" data-en="Served with vegetables, rice and a choice of Chips or Jacket Potato">Σερβίρονται με φρέσκα λαχανικά, ρύζι και επιλογή πατάτας</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο Σιασσέρ" data-en="Fillet Chasseur">Φιλέτο Σιασσέρ</span><span class="dish-price">€26.00</span></div><p class="dish-desc" data-gr="Φλαμπέ με κρεμμύδι, μανιτάρια, σκόρδο, φρέσκια κρέμα και σάλτσα ντομάτας" data-en="Flambe with onions, mushroom, garlic, fresh cream and tomato sauce">Φλαμπέ με κρεμμύδι, μανιτάρια, σκόρδο, φρέσκια κρέμα και σάλτσα ντομάτας</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο με πιπεράτη σάλτσα" data-en="Pepper Steak">Φιλέτο με πιπεράτη σάλτσα</span><span class="dish-price">€26.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο με σάλτσα Νταϊάν" data-en="Steak Diane">Φιλέτο με σάλτσα Νταϊάν</span><span class="dish-price">€26.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο με σάλτσα σκόρδου" data-en="Garlic Steak">Φιλέτο με σάλτσα σκόρδου</span><span class="dish-price">€26.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο με Μεξικάνικη σάλτσα" data-en="Mexican Steak">Φιλέτο με Μεξικάνικη σάλτσα</span><span class="dish-price">€26.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο Μαύρο–Άσπρο" data-en="Black and White Steak">Φιλέτο Μαύρο–Άσπρο</span><span class="dish-price">€26.00</span></div><p class="dish-desc" data-gr="με μανιτάρια και σάλτσα μπερνέζ" data-en="with mushroom and bearnaise sauce">με μανιτάρια και σάλτσα μπερνέζ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο με σάλτσα Μπερνέζ" data-en="Fillet Bearnaise">Φιλέτο με σάλτσα Μπερνέζ</span><span class="dish-price">€26.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο με σάλτσα Ροκφόρ" data-en="Fillet Rockford">Φιλέτο με σάλτσα Ροκφόρ</span><span class="dish-price">€26.00</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Φιλέτο Σπέσιαλ" data-en="House Special Fillet">Φιλέτο Σπέσιαλ</span><span class="dish-price">€27.00</span></div></div>
+  </div>
+  <div class="subsection">
+    <div class="sub-note" data-gr="Μερίδα Πατάτες €4.00 · Σάλτσα της επιλογής σας €4.00" data-en="Portion of Chips €4.00 · Choice of sauce €4.00">Μερίδα Πατάτες €4.00 · Σάλτσα της επιλογής σας €4.00</div>
+  </div>
+</section>
+
+<!-- CHICKEN -->
+<section class="cat" id="chicken" data-title-gr="Κοτόπουλο" data-title-en="Chicken Dishes">
+  <div class="cat-header"><div class="icon">🍗</div><h2 class="sec-title">Κοτόπουλο</h2></div>
+  <div class="subsection">
+    <div class="sub-note" data-gr="Σερβίρονται με φρέσκα λαχανικά, ρύζι και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ" data-en="Served with vegetables, rice and a choice of Chips or Jacket Potato">Σερβίρονται με φρέσκα λαχανικά, ρύζι και επιλογή από πατάτες τηγανιτές ή πατάτα τζάκετ</div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Πιπεράτο" data-en="Pepper Chicken">Κοτόπουλο Πιπεράτο</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Νταϊάν" data-en="Chicken Diane">Κοτόπουλο Νταϊάν</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Σκόρδου" data-en="Chicken Garlic">Κοτόπουλο Σκόρδου</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο α λα κρεμ" data-en="Chicken a la Creme">Κοτόπουλο α λα κρεμ</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο με Μεξικάνικη σάλτσα" data-en="Chicken Mexican">Κοτόπουλο με Μεξικάνικη σάλτσα</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Σπανάκι" data-en="Chicken Spinach">Κοτόπουλο Σπανάκι</span><span class="dish-price">€14.50</span></div><p class="dish-desc" data-gr="Μαγειρεμένο με σπανάκι, φέττα και φρέσκια κρέμα" data-en="Cooked with spinach, fetta and fresh cream">Μαγειρεμένο με σπανάκι, φέττα και φρέσκια κρέμα</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Γκόρντον Μπλου" data-en="Cordon Bleu">Γκόρντον Μπλου</span><span class="dish-price">€16.00</span></div><p class="dish-desc" data-gr="Σερβίρεται με σάλτσα Μπερνέζ" data-en="Served with bearnaise sauce">Σερβίρεται με σάλτσα Μπερνέζ</p></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Ροκφόρ" data-en="Chicken Rockfort">Κοτόπουλο Ροκφόρ</span><span class="dish-price">€14.50</span></div></div>
+    <div class="dish"><div class="dish-top"><span class="dish-name" data-gr="Κοτόπουλο Κάρρυ" data-en="Chicken Curry">Κοτόπουλο Κάρρυ</span><span class="dish-price">€14.50</span></div></div>
+  </div>
+</section>
+
+<p class="frozen-note" id="frozenNote">* Κατεψυγμένο · Συμπεριλαμβάνονται όλοι οι φόροι και χρεώσεις</p>
+
+<div class="allergen-card">
+  <h4 id="allergenTitle">⚠️ Αλλεργιογόνα</h4>
+  <p id="allergenText">Στην κουζίνα μας χρησιμοποιούμε: σιτηρά που περιέχουν γλουτένη, καρκινοειδή, αραχίδες, σόγια, γάλα, καρπούς με κέλυφος, αυγά, ψάρια, σέλινο, μουστάρδα, σπόροι σουσαμιού, διοξείδιο του θείου (SO2), λούπινο και μαλάκια. <strong>Παρακαλώ ενημερώστε το προσωπικό αν έχετε τροφική αλλεργία.</strong></p>
+</div>
+
+<footer>
+  <div class="divider"></div>
+  <p id="footerNote">Παρακαλώ ενημερώστε το προσωπικό αν έχετε τροφική αλλεργία πριν την παραγγελία σας.</p>
+  <p style="margin-top:8px;font-size:11px;">Yianni's Restaurant · Vrisoulles · Cyprus</p>
+</footer>
+
+</div>
+
+<script>
+const translations = {
+  heroTagline: { gr: "Κυπριακό Εστιατόριο · Όλοι οι φόροι συμπεριλαμβάνονται", en: "Cyprus Restaurant · All taxes included" },
+  frozenNote:  { gr: "* Κατεψυγμένο · Συμπεριλαμβάνονται όλοι οι φόροι και χρεώσεις", en: "* Frozen · All taxes and charges included" },
+  allergenTitle: { gr: "⚠️ Αλλεργιογόνα", en: "⚠️ Allergens" },
+  allergenText: {
+    gr: "Στην κουζίνα μας χρησιμοποιούμε: σιτηρά που περιέχουν γλουτένη, καρκινοειδή, αραχίδες, σόγια, γάλα, καρπούς με κέλυφος, αυγά, ψάρια, σέλινο, μουστάρδα, σπόροι σουσαμιού, διοξείδιο του θείου (SO2), λούπινο και μαλάκια. <strong>Παρακαλώ ενημερώστε το προσωπικό αν έχετε τροφική αλλεργία.</strong>",
+    en: "In our kitchen we use the following allergens: cereals containing gluten, crustaceans, peanuts, soy, milk (including lactose), nuts, eggs, fish, celery, mustard, sesame seeds, sulphites (SO2), lupine and molluscs. <strong>For allergen information please speak to a member of staff.</strong>"
+  },
+  footerNote: {
+    gr: "Παρακαλώ ενημερώστε το προσωπικό αν έχετε τροφική αλλεργία πριν την παραγγελία σας.",
+    en: "Please inform a member of staff of any food allergy before ordering."
+  }
+};
+
+function setLang(lang) {
+  // Body class for CSS targeting
+  document.body.className = 'lang-' + lang;
+  document.getElementById('btnGR').className = 'lang-btn' + (lang==='gr' ? ' active' : '');
+  document.getElementById('btnEN').className = 'lang-btn' + (lang==='en' ? ' active' : '');
+
+  // Static strings
+  Object.keys(translations).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = translations[id][lang];
+  });
+
+  // Nav buttons
+  document.querySelectorAll('nav button[data-gr]').forEach(btn => {
+    btn.textContent = btn.dataset[lang];
+  });
+
+  // Section titles
+  document.querySelectorAll('.sec-title').forEach(el => {
+    const sec = el.closest('section');
+    if (sec && sec.dataset['title' + lang.charAt(0).toUpperCase() + lang.slice(1)]) {
+      el.innerHTML = sec.dataset['title' + lang.charAt(0).toUpperCase() + lang.slice(1)];
+    }
+  });
+
+  // Sub-section titles
+  document.querySelectorAll('.sub-title[data-gr]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+
+  // Sub notes
+  document.querySelectorAll('.sub-note[data-gr]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+
+  // Dish names
+  document.querySelectorAll('.dish-name[data-gr]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+
+  // Dish descriptions
+  document.querySelectorAll('.dish-desc[data-gr]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+
+  // Dual price labels
+  document.querySelectorAll('.dual-label[data-gr]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+
+  localStorage.setItem('menuLang', lang);
+}
+
+// Restore saved preference
+const saved = localStorage.getItem('menuLang');
+if (saved) setLang(saved);
+
+// Nav scroll spy
+const btns = document.querySelectorAll('nav button');
+const secs = [...btns].map(b => document.getElementById(b.dataset.t));
+btns.forEach(b => {
+  b.addEventListener('click', () => {
+    document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      btns.forEach(b => b.classList.remove('active'));
+      const match = [...btns].find(b => b.dataset.t === e.target.id);
+      if (match) {
+        match.classList.add('active');
+        match.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+    }
+  });
+}, {rootMargin:'-80px 0px -55% 0px', threshold:0});
+secs.forEach(s => s && io.observe(s));
+</script>
+</body>
+</html>
